@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seth Coulter — Photography & Visual Design</title>
-    <meta name="description" content="Portfolio of Seth Coulter. Automotive, documentary, and conceptual photography with interactive 3D experiences.">
+    <meta name="description" content="Portfolio of Seth Coulter. Automotive, documentary, and conceptual photography with interactive 3D experiences and premium parallax.">
     <link rel="stylesheet" href="style.css">
     <!-- Import map for modern Three.js (per instructions) -->
     <script type="importmap">
@@ -32,9 +32,18 @@
         </div>
     </nav>
 
-    <!-- Hero with Three.js 3D Background -->
+    <!-- Hero with Three.js 3D Background + new premium image parallax layers -->
     <header id="hero" class="hero">
         <canvas id="hero-canvas" class="hero-canvas"></canvas>
+
+        <!-- New layered parallax hero (inspired by premium interactive photography sites) -->
+        <div class="hero-parallax" id="hero-parallax">
+            <img class="parallax-layer layer-bg" src="images/hero/parallax-landscape.jpg" alt="Dramatic landscape with classic Porsche" loading="eager">
+            <img class="parallax-layer layer-mid" src="images/hero/parallax-car-mid.jpg" alt="Porsche 964 Macau Edition — three-quarter view" loading="eager">
+            <img class="parallax-layer layer-fg" src="images/hero/parallax-car-fg.jpg" alt="Porsche 964 detail — foreground element" loading="eager">
+            <div class="parallax-vignette"></div>
+        </div>
+
         <div class="hero-content">
             <div class="hero-badge">PHOTOGRAPHY & VISUAL DESIGN</div>
             <h1>Seth Coulter</h1>
@@ -135,7 +144,7 @@
     <footer>
         <div class="footer-inner">
             <p>© <span id="year"></span> Seth Coulter. All photographs and concepts are my own.</p>
-            <p class="footer-note">Built with Three.js • Dark studio aesthetic</p>
+            <p class="footer-note">Built with Three.js + premium parallax • Dark studio aesthetic</p>
         </div>
     </footer>
 
