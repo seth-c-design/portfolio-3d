@@ -1,6 +1,6 @@
 /**
  * Seth Coulter — 3D Photography Portfolio
- * script.js — Three.js hero + interactive in-page galleries + 3D photo viewer
+ * script.js — Three.js hero + interactive in-page galleries + 3D photo viewer + premium parallax
  * Uses modern import maps (three@0.184.0)
  */
 
@@ -9,14 +9,21 @@ const GALLERY_DATA = {
         key: 'automotive',
         title: 'Automotive',
         label: 'CANEPA AUTOMOTIVE',
-        desc: 'Studio documentation of rare prototypes, historic vehicles, and museum-class automobiles. Precision lighting and meticulous detail work for Canepa in Scotts Valley, California.',
+        desc: 'Studio documentation of rare prototypes, historic vehicles, and museum-class automobiles. Precision lighting and meticulous detail work for Canepa in Scotts Valley, California. Featured: 1992 Porsche 964 Carrera RS NGT Macau Edition.',
         images: [
-            { id: 1, url: 'images/automotive.jpg', caption: '1993 McLaren F1 XP4 prototype' },
-            { id: 2, url: 'https://picsum.photos/id/1016/1600/1200', caption: '1963 Chevy Corvair by Pininfarina' },
-            { id: 3, url: 'https://picsum.photos/id/160/1600/1200', caption: 'Ferrari 250 GTO — detail study' },
-            { id: 4, url: 'https://picsum.photos/id/201/1600/1200', caption: 'Porsche 356 Speedster, golden hour' },
-            { id: 5, url: 'https://picsum.photos/id/251/1600/1200', caption: 'Jaguar E-Type — low angle' },
-            { id: 6, url: 'https://picsum.photos/id/29/1600/1200', caption: 'Aston Martin DB5 — studio' }
+            { id: 1, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--18_53475105529_o.jpg', caption: 'Porsche 964 Carrera RS NGT Macau Edition — profile' },
+            { id: 2, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--28_53475210155_o.jpg', caption: 'Porsche 964 — three-quarter hero angle' },
+            { id: 3, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--23_53475105664_o.jpg', caption: 'Porsche 964 RS NGT — dramatic front three-quarter' },
+            { id: 4, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--19_53474791211_o.jpg', caption: 'Porsche 964 — rear three-quarter light' },
+            { id: 5, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--21_53474931178_o.jpg', caption: 'Porsche 964 Macau Edition — side study' },
+            { id: 6, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--37_53475210100_o.jpg', caption: 'Porsche 964 — low angle detail' },
+            { id: 7, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--41_53475105574_o.jpg', caption: 'Porsche 964 RS NGT — headlight & fender' },
+            { id: 8, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--12_53474931243_o.jpg', caption: 'Porsche 964 — classic studio portrait' },
+            { id: 9, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--22_53475210190_o.jpg', caption: 'Porsche 964 — motion & form' },
+            { id: 10, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--33_53474930923_o.jpg', caption: 'Porsche 964 NGT — wheel & arch detail' },
+            { id: 11, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--40_53474931043_o.jpg', caption: 'Porsche 964 — interior & cockpit' },
+            { id: 12, url: 'images/automotive/92-porsche-964-carrera-rs-ngt-macau-ediion--38_53474791121_o.jpg', caption: 'Porsche 964 Macau Edition — final hero' },
+            { id: 13, url: 'images/automotive/automotive.jpg', caption: 'Archive — Classic automotive study' }
         ]
     },
     personal: {
@@ -25,12 +32,13 @@ const GALLERY_DATA = {
         label: 'INTIMATE WORK',
         desc: 'Quiet moments, personal explorations, and visual poems. Work made for myself and close collaborators — where the camera becomes a diary.',
         images: [
-            { id: 1, url: 'images/personal.jpg', caption: 'Overland Park, quiet morning' },
+            { id: 1, url: 'images/personal/personal.jpg', caption: 'Overland Park, quiet morning' },
             { id: 2, url: 'https://picsum.photos/id/1005/1600/1200', caption: 'Portrait in late light' },
             { id: 3, url: 'https://picsum.photos/id/1011/1600/1200', caption: 'Hands, film grain study' },
             { id: 4, url: 'https://picsum.photos/id/1009/1600/1200', caption: 'Pacific Northwest coast' },
             { id: 5, url: 'https://picsum.photos/id/133/1600/1200', caption: 'Interior, window light' },
-            { id: 6, url: 'https://picsum.photos/id/180/1600/1200', caption: 'Road trip, American West' }
+            { id: 6, url: 'https://picsum.photos/id/180/1600/1200', caption: 'Road trip, American West' },
+            { id: 7, url: 'https://picsum.photos/id/201/1600/1200', caption: 'Golden hour self-portrait study' }
         ]
     },
     military: {
@@ -39,12 +47,13 @@ const GALLERY_DATA = {
         label: 'DEFENSE POW/MIA & BLM',
         desc: 'Forensic documentation and public affairs photography for the Defense POW/MIA Accounting Agency and Bureau of Land Management. Sensitive sites, evidentiary work, and environmental storytelling.',
         images: [
-            { id: 1, url: 'images/military.jpg', caption: 'Excavation site documentation' },
+            { id: 1, url: 'images/military/military.jpg', caption: 'Excavation site documentation' },
             { id: 2, url: 'https://picsum.photos/id/1033/1600/1200', caption: 'Field work, Pacific theater' },
             { id: 3, url: 'https://picsum.photos/id/1040/1600/1200', caption: 'Memorial detail' },
             { id: 4, url: 'https://picsum.photos/id/133/1600/1200', caption: 'Evidence collection' },
             { id: 5, url: 'https://picsum.photos/id/201/1600/1200', caption: 'Remote terrain study' },
-            { id: 6, url: 'https://picsum.photos/id/29/1600/1200', caption: 'Public affairs portrait' }
+            { id: 6, url: 'https://picsum.photos/id/29/1600/1200', caption: 'Public affairs portrait' },
+            { id: 7, url: 'https://picsum.photos/id/160/1600/1200', caption: 'Field documentation — Pacific' }
         ]
     },
     graphic: {
@@ -53,11 +62,12 @@ const GALLERY_DATA = {
         label: 'AI + DESIGN EXPLORATIONS',
         desc: 'Generative concept development, graphic systems, and visual storytelling experiments. Bridging traditional photography with emerging AI tools while keeping the human eye at the center.',
         images: [
-            { id: 1, url: 'images/graphics.jpg', caption: 'Rebranding concepts for BLM' },
+            { id: 1, url: 'images/graphic/graphics.jpg', caption: 'Rebranding concepts for BLM' },
             { id: 2, url: 'https://picsum.photos/id/160/1600/1200', caption: 'Poster series, typography study' },
             { id: 3, url: 'https://picsum.photos/id/251/1600/1200', caption: 'Generative landscape tests' },
             { id: 4, url: 'https://picsum.photos/id/201/1600/1200', caption: 'Book cover explorations' },
-            { id: 5, url: 'https://picsum.photos/id/30/1600/1200', caption: 'Campaign identity system' }
+            { id: 5, url: 'https://picsum.photos/id/30/1600/1200', caption: 'Campaign identity system' },
+            { id: 6, url: 'https://picsum.photos/id/29/1600/1200', caption: 'Experimental type & image' }
         ]
     }
 };
@@ -229,7 +239,64 @@ async function initHeroThree() {
 
     } catch (err) {
         console.warn('Hero Three.js failed to load. Falling back to static hero.', err);
+        // Graceful fallback: subtle gradient already in CSS
         canvas.style.display = 'none';
+    }
+}
+
+// ===================== HERO PARALLAX (mouse depth layers) =====================
+function initHeroParallax() {
+    const hero = document.getElementById('hero');
+    const parallax = document.getElementById('hero-parallax');
+    if (!hero || !parallax) return;
+
+    const layers = parallax.querySelectorAll('.parallax-layer');
+    if (!layers.length) return;
+
+    // Different speeds for depth (bg slowest, fg fastest)
+    const speeds = [0.12, 0.38, 0.72]; // bg, mid, fg
+
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+
+    const onMouseMove = (e) => {
+        const rect = hero.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) - 0.5;
+        const y = ((e.clientY - rect.top) / rect.height) - 0.5;
+        targetX = x;
+        targetY = y;
+    };
+
+    hero.addEventListener('mousemove', onMouseMove, { passive: true });
+
+    // Also allow slight effect when mouse leaves (return to center gently)
+    hero.addEventListener('mouseleave', () => {
+        targetX = 0;
+        targetY = 0;
+    }, { passive: true });
+
+    // Smooth animation loop (independent of Three)
+    const animateParallax = () => {
+        // Lerp for buttery feel (Viktor Oddy style)
+        currentX += (targetX - currentX) * 0.085;
+        currentY += (targetY - currentY) * 0.085;
+
+        layers.forEach((layer, i) => {
+            const speed = speeds[i] || 0.3;
+            const tx = currentX * speed * 55;   // horizontal travel in px
+            const ty = currentY * speed * 32;
+            const rot = i === 2 ? currentX * -4 : 0; // slight rotation on foreground only
+
+            layer.style.transform = `translate(-50%, -50%) translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg)`;
+        });
+
+        requestAnimationFrame(animateParallax);
+    };
+    animateParallax();
+
+    // Respect reduced motion users
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        layers.forEach(l => l.style.transition = 'none');
     }
 }
 
@@ -760,14 +827,22 @@ async function initPortfolio() {
     initNav();
     initSmoothAnchorLinks();
 
+    // Generate interactive work cards
     createWorkCards();
 
+    // Hero 3D (subtle ambient)
     await initHeroThree();
 
+    // New premium mouse-driven parallax hero layers
+    initHeroParallax();
+
+    // Portrait interactive tilt
     initPortraitTilt();
 
+    // Decorative Three.js in Experiments
     await initExperimentMiniCanvases();
 
+    // Keyboard escape support for gallery view
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             const viewer = document.getElementById('three-viewer');
@@ -780,10 +855,12 @@ async function initPortfolio() {
         }
     });
 
+    // Optional: Preload a couple of heavy images for snappier first gallery open
     const preload = new Image();
     preload.src = GALLERY_DATA.automotive.images[0].url;
 
-    console.log('%c[Seth Coulter Portfolio] 3D-ready portfolio initialized.', 'color:#555');
+    console.log('%c[Seth Coulter Portfolio] 3D-ready portfolio with parallax initialized.', 'color:#555');
 }
 
+// Kick everything off
 window.addEventListener('DOMContentLoaded', initPortfolio);
