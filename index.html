@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seth Coulter — Photography & Visual Design</title>
+    <meta name="description" content="Portfolio of Seth Coulter. Automotive, documentary, and conceptual photography with interactive 3D experiences.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Import map for modern Three.js (per instructions) -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Fixed Navigation -->
+    <nav id="nav">
+        <div class="nav-inner">
+            <a href="#hero" class="logo">Seth Coulter</a>
+            <div class="nav-links">
+                <a href="#work">Work</a>
+                <a href="#experiments">Experiments</a>
+                <a href="#about">About</a>
+                <a href="https://www.instagram.com/sethac.photo/" target="_blank" rel="noopener" class="nav-icon" aria-label="Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero with Three.js 3D Background -->
+    <header id="hero" class="hero">
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-badge">PHOTOGRAPHY & VISUAL DESIGN</div>
+            <h1>Seth Coulter</h1>
+            <p class="hero-sub">Exploring light, form, and human stories through the lens.<br>From Canepa Automotive prototypes to forensic documentation and generative concepts.</p>
+            <div class="hero-cta">
+                <a href="#work" class="btn btn-primary">Explore the Work</a>
+                <a href="#about" class="btn btn-ghost">About Me</a>
+            </div>
+        </div>
+        <div class="hero-scroll">Scroll to begin</div>
+    </header>
+
+    <!-- Work / Galleries -->
+    <section id="work" class="section work-section">
+        <div class="section-header">
+            <span class="section-label">SELECTED WORK</span>
+            <h2>Four bodies of work.<br>One perspective.</h2>
+        </div>
+
+        <div class="work-grid" id="work-grid">
+            <!-- Populated by JS from galleryData -->
+        </div>
+
+        <!-- Expanded In-Page Gallery (smooth expand/contract) -->
+        <div id="gallery-view" class="gallery-view hidden">
+            <div class="gallery-header">
+                <div>
+                    <span class="gallery-label" id="gallery-label"></span>
+                    <h3 id="gallery-title"></h3>
+                </div>
+                <button id="gallery-close" class="gallery-close" aria-label="Close gallery">Close</button>
+            </div>
+
+            <p class="gallery-desc" id="gallery-desc"></p>
+
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Thumbnails populated dynamically -->
+            </div>
+
+            <div class="gallery-hint">Click any image to examine it in 3D space</div>
+        </div>
+    </section>
+
+    <!-- Experiments -->
+    <section id="experiments" class="section experiments-section">
+        <div class="section-header">
+            <span class="section-label">PLAYGROUND</span>
+            <h2>Experiments in AI & Interaction</h2>
+        </div>
+        <div class="experiments-grid">
+            <a href="https://lazy-prompt-fixer.vercel.app/" target="_blank" class="exp-card">
+                <div class="exp-visual">
+                    <div class="exp-three-mini" data-exp="prompt"></div>
+                </div>
+                <div class="exp-info">
+                    <h4>Midjourney Prompt Optimizer</h4>
+                    <p>Refine and elevate AI image prompts with intelligent suggestions and structured outputs.</p>
+                    <span class="exp-link">Launch tool →</span>
+                </div>
+            </a>
+            <a href="https://veo-prompt-opt.vercel.app/" target="_blank" class="exp-card">
+                <div class="exp-visual">
+                    <div class="exp-three-mini" data-exp="veo"></div>
+                </div>
+                <div class="exp-info">
+                    <h4>VEO 3 Prompt Optimizer</h4>
+                    <p>Craft precise, cinematic video generation prompts for Google’s VEO 3 model.</p>
+                    <span class="exp-link">Launch tool →</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section about-section">
+        <div class="about-grid">
+            <div class="about-image-wrap">
+                <img src="images/bio.jpg" alt="Portrait of Seth Coulter" class="about-portrait" id="about-portrait">
+                <div class="portrait-frame"></div>
+            </div>
+            <div class="about-content">
+                <span class="section-label">CHAPTERS</span>
+                <h2>Photographer.<br>Visual designer.<br>Storyteller.</h2>
+                
+                <div class="bio-text">
+                    <p>I’m a photographer and visual designer with experience spanning commercial advertising, forensic documentation, and generative AI concept development. My path has taken me from studio-lit ad sets in Los Angeles to excavation sites across the Pacific, always with a camera in hand and an eye for visual clarity.</p>
+                    <p>Recently, I’ve documented rare prototype and museum-class vehicles at Canepa Automotive, supported high-profile campaigns like Pepsi’s “Back to NFL” with Michael Desmond Productions, and contributed to public communication work for the Bureau of Land Management and the Defense POW/MIA Accounting Agency—where I earned top national honors for photojournalism.</p>
+                </div>
+
+                <div class="about-actions">
+                    <a href="documents/Updated Resume July2025.pdf" target="_blank" class="btn btn-primary">Download Resume</a>
+                    <a href="https://www.instagram.com/sethac.photo/" target="_blank" class="btn btn-ghost">Follow on Instagram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <p>© <span id="year"></span> Seth Coulter. All photographs and concepts are my own.</p>
+            <p class="footer-note">Built with Three.js • Dark studio aesthetic</p>
+        </div>
+    </footer>
+
+    <!-- 3D Photo Viewer Overlay -->
+    <div id="three-viewer" class="three-viewer hidden">
+        <div class="viewer-header">
+            <div class="viewer-meta">
+                <span id="viewer-category"></span>
+                <span id="viewer-caption"></span>
+            </div>
+            <div class="viewer-controls">
+                <button id="viewer-prev" class="viewer-btn" aria-label="Previous image">← Prev</button>
+                <button id="viewer-next" class="viewer-btn" aria-label="Next image">Next →</button>
+                <button id="viewer-close" class="viewer-btn viewer-close-btn" aria-label="Close 3D viewer">Close 3D View</button>
+            </div>
+        </div>
+        
+        <div class="viewer-canvas-wrap">
+            <canvas id="three-canvas"></canvas>
+            <div class="viewer-hints">
+                <span>Drag to orbit • Scroll to zoom • Double-click to reset</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
